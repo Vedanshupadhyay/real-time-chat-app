@@ -1,3 +1,71 @@
-export default function Home() {
-  return <></>;
+"use client";
+
+import * as React from "react";
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarInset,
+} from "@/components/ui/sidebar";
+import { Separator } from "@/components/ui/separator";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Flame } from "lucide-react";
+
+import type { Channel } from "@/lib/data";
+import { channels as initialChannels, currentUser } from "@/lib/data";
+import ChannelList from "@/components/channel-list";
+import ChatArea from "@/components/chat-area";
+
+export default function ChatPage() {
+  const [channels, setChannels] = React.useState<Channel[]>(initialChannels);
+  const [selectedChannel, setSelectedChannel] = React.useState<Channel>(
+    initialChannels[0]
+  );
+  
+  const handleSelectChannel = (channel: Channel) => {
+    setSelectedChannel(channel);
+  };
+
+  return (
+    <div className="h-screen w-full flex text-foreground bg-background">
+      <SidebarProvider>
+        <Sidebar variant="sidebar" collapsible="icon">
+          <SidebarHeader className="p-4">
+            <div className="flex items-center gap-3">
+              <Flame className="text-primary h-8 w-8" />
+              <h1 className="text-2xl font-bold text-primary group-data-[collapsible=icon]:hidden">ChattyVerse</h1>
+            </div>
+          </SidebarHeader>
+
+          <SidebarContent>
+            <ChannelList
+              channels={channels}
+              selectedChannel={selectedChannel}
+              onSelectChannel={handleSelectChannel}
+              setChannels={setChannels}
+            />
+          </SidebarContent>
+
+          <SidebarFooter className="p-4">
+             <Separator className="my-2"/>
+            <div className="flex items-center gap-3">
+              <Avatar className="h-10 w-10 border-2 border-primary">
+                <AvatarImage src={currentUser.avatar} alt={currentUser.name} data-ai-hint="person" />
+                <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
+              </Avatar>
+              <div className="flex flex-col truncate group-data-[collapsible=icon]:hidden">
+                <span className="font-semibold">{currentUser.name}</span>
+                <span className="text-xs text-muted-foreground">Online</span>
+              </div>
+            </div>
+          </SidebarFooter>
+        </Sidebar>
+        <SidebarInset>
+          {selectedChannel && <ChatArea channel={selectedChannel} currentUser={currentUser} />}
+        </SidebarInset>
+      </SidebarProvider>
+    </div>
+  );
 }
