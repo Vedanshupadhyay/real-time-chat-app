@@ -1,9 +1,7 @@
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "./ui/button";
 import type { User } from "@/lib/data";
-import { MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface UserListProps {
@@ -29,9 +27,6 @@ export default function UserList({ users }: UserListProps) {
               </Avatar>
               <span className="font-medium">{user.name}</span>
             </div>
-            <Button variant="ghost" size="icon" className="opacity-0 group-hover:opacity-100 transition-opacity">
-                <MessageCircle className="h-5 w-5" />
-            </Button>
           </li>
         ))}
       </ul>

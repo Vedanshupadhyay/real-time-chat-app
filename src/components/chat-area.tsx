@@ -31,7 +31,6 @@ export default function ChatArea({ channel, currentUser }: ChatAreaProps) {
       author: currentUser,
       content,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      status: 'sent',
     };
     setMessages(prev => [...prev, newMessage]);
   };
@@ -53,12 +52,7 @@ export default function ChatArea({ channel, currentUser }: ChatAreaProps) {
             <SheetTrigger asChild>
               <Button variant="ghost" className="relative">
                 <Users className="mr-2" />
-                {channel.users.filter(u => u.online).length} Online
-                <span className="absolute top-1 right-1 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                </span>
-                <span className="sr-only">View participants</span>
+                {channel.users.length} Participants
               </Button>
             </SheetTrigger>
             <SheetContent>
