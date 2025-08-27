@@ -38,9 +38,9 @@ export const channels: Channel[] = [
     type: 'public',
     users: users.slice(0, 4),
     messages: [
-      { id: 'msg1', author: users[0], content: 'Hey everyone! How is it going?', timestamp: '10:00 AM' },
-      { id: 'msg2', author: users[1], content: 'Hi Alice! All good here. Just working on the new feature.', timestamp: '10:01 AM' },
-      { id: 'msg3', author: users[0], content: 'That sounds exciting!', timestamp: '10:02 AM' },
+      { id: 'msg1', author: users[1], content: 'Hey everyone! How is it going?', timestamp: '10:00 AM' },
+      { id: 'msg2', author: users[2], content: 'Hi Bob! All good here. Just working on the new feature.', timestamp: '10:01 AM' },
+      { id: 'msg3', author: users[1], content: 'That sounds exciting!', timestamp: '10:02 AM' },
     ],
   },
   {
@@ -58,8 +58,8 @@ export const channels: Channel[] = [
     type: 'public',
     users: [users[0], users[4], users[5]],
     messages: [
-        { id: 'msg5', author: users[0], content: 'What do you think of the new mockups?', timestamp: '2:15 PM' },
-        { id: 'msg6', author: users[4], content: 'I love them! The color palette is great.', timestamp: '2:17 PM' },
+        { id: 'msg5', author: users[4], content: 'What do you think of the new mockups?', timestamp: '2:15 PM' },
+        { id: 'msg6', author: users[5], content: 'I love them! The color palette is great.', timestamp: '2:17 PM' },
     ],
   },
   {
