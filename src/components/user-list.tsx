@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "./ui/button";
 import type { User } from "@/lib/data";
 import { MessageCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface UserListProps {
   users: User[];
@@ -19,9 +20,12 @@ export default function UserList({ users }: UserListProps) {
               <Avatar className="relative h-10 w-10">
                 <AvatarImage src={user.avatar} alt={user.name} data-ai-hint="person portrait" />
                 <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                {user.online && (
-                  <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-green-500 ring-2 ring-background" />
-                )}
+                <span 
+                  className={cn(
+                    "absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full ring-2 ring-background",
+                    user.online ? "bg-green-500" : "bg-gray-400"
+                  )}
+                />
               </Avatar>
               <span className="font-medium">{user.name}</span>
             </div>

@@ -6,10 +6,24 @@ import type { Message, User } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "./ui/scroll-area";
 import { users } from "@/lib/data";
+import { Check, CheckCheck } from "lucide-react";
 
 interface MessageListProps {
   messages: Message[];
   currentUser: User;
+}
+
+const MessageStatus = ({ status }: { status: Message['status'] }) => {
+  if (status === 'sent') {
+    return <Check className="h-4 w-4" />;
+  }
+  if (status === 'delivered') {
+    return <CheckCheck className="h-4 w-4" />;
+  }
+  if (status === 'seen') {
+    return <CheckCheck className="h-4 w-4 text-blue-500" />;
+  }
+  return null;
 }
 
 export default function MessageList({ messages, currentUser }: MessageListProps) {
@@ -67,10 +81,13 @@ export default function MessageList({ messages, currentUser }: MessageListProps)
                     <p className="font-semibold text-primary mb-1">{message.author.name}</p>
                 )}
                 <p>{message.content}</p>
-                <p className={cn(
-                    "text-xs mt-1 text-right",
-                    isCurrentUser ? "text-primary-foreground/70" : "text-muted-foreground"
-                )}>{message.timestamp}</p>
+                <div className={cn(
+                    "flex items-center gap-2 text-xs mt-1",
+                    isCurrentUser ? "text-primary-foreground/70 justify-end" : "text-muted-foreground justify-end"
+                )}>
+                  <span>{message.timestamp}</span>
+                  {isCurrentUser && <MessageStatus status={message.status} />}
+                </div>
               </div>
             </div>
           );

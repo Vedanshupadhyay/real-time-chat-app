@@ -31,6 +31,7 @@ export default function ChatArea({ channel, currentUser }: ChatAreaProps) {
       author: currentUser,
       content,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      status: 'sent',
     };
     setMessages(prev => [...prev, newMessage]);
   };
@@ -62,7 +63,7 @@ export default function ChatArea({ channel, currentUser }: ChatAreaProps) {
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>
-                <SheetTitle>Online Users</SheetTitle>
+                <SheetTitle>Participants</SheetTitle>
               </SheetHeader>
               <Separator className="my-4" />
               <UserList users={channel.users} />

@@ -10,6 +10,7 @@ export type Message = {
   author: User;
   content: string;
   timestamp: string;
+  status: 'sent' | 'delivered' | 'seen';
 };
 
 export type Channel = {
@@ -38,9 +39,10 @@ export const channels: Channel[] = [
     type: 'public',
     users: users.slice(0, 4),
     messages: [
-      { id: 'msg1', author: users[1], content: 'Hey everyone! How is it going?', timestamp: '10:00 AM' },
-      { id: 'msg2', author: users[2], content: 'Hi Bob! All good here. Just working on the new feature.', timestamp: '10:01 AM' },
-      { id: 'msg3', author: users[1], content: 'That sounds exciting!', timestamp: '10:02 AM' },
+      { id: 'msg1', author: users[1], content: 'Hey everyone! How is it going?', timestamp: '10:00 AM', status: 'seen' },
+      { id: 'msg2', author: users[2], content: 'Hi Bob! All good here. Just working on the new feature.', timestamp: '10:01 AM', status: 'seen' },
+      { id: 'msg3', author: users[1], content: 'That sounds exciting!', timestamp: '10:02 AM', status: 'delivered' },
+      { id: 'msg-user', author: currentUser, content: 'I\'ll be pushing an update soon!', timestamp: '10:05 AM', status: 'sent' },
     ],
   },
   {
@@ -49,7 +51,7 @@ export const channels: Channel[] = [
     type: 'public',
     users: users.slice(2, 6),
     messages: [
-      { id: 'msg4', author: users[3], content: 'Anyone seen a good movie lately?', timestamp: '11:30 AM' },
+      { id: 'msg4', author: users[3], content: 'Anyone seen a good movie lately?', timestamp: '11:30 AM', status: 'delivered' },
     ],
   },
   {
@@ -58,8 +60,9 @@ export const channels: Channel[] = [
     type: 'public',
     users: [users[0], users[4], users[5]],
     messages: [
-        { id: 'msg5', author: users[4], content: 'What do you think of the new mockups?', timestamp: '2:15 PM' },
-        { id: 'msg6', author: users[5], content: 'I love them! The color palette is great.', timestamp: '2:17 PM' },
+        { id: 'msg5', author: users[4], content: 'What do you think of the new mockups?', timestamp: '2:15 PM', status: 'seen' },
+        { id: 'msg6', author: users[5], content: 'I love them! The color palette is great.', timestamp: '2:17 PM', status: 'delivered' },
+        { id: 'msg-user-2', author: currentUser, content: 'Just saw them, they look amazing!', timestamp: '2:18 PM', status: 'seen' },
     ],
   },
   {
@@ -68,7 +71,7 @@ export const channels: Channel[] = [
     type: 'private',
     users: [currentUser, users[1]],
     messages: [
-        { id: 'msg7', author: currentUser, content: 'Hey Bob, can we sync up on the project later?', timestamp: '3:00 PM' },
+        { id: 'msg7', author: currentUser, content: 'Hey Bob, can we sync up on the project later?', timestamp: '3:00 PM', status: 'delivered' },
     ]
   },
 ];
