@@ -89,7 +89,7 @@ export default function ChannelSuggestion({ setChannels }: ChannelSuggestionProp
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="w-full bg-[#7DF9FF] text-primary hover:bg-[#7DF9FF]/90 border-2 border-primary/20">
+        <Button variant="outline" className="w-full text-primary hover:text-primary">
           <Sparkles className="mr-2 h-4 w-4" />
           Suggest Channels
         </Button>

@@ -30,8 +30,8 @@ export default function MessageInput({ onSendMessage }: MessageInputProps) {
         className="flex-1"
         autoComplete="off"
       />
-      <Button type="submit" size="icon" className="bg-[#7DF9FF] hover:bg-[#7DF9FF]/90">
-        <Send className="h-5 w-5 text-primary" />
+      <Button type="submit" size="icon">
+        <Send className="h-5 w-5" />
         <span className="sr-only">Send</span>
       </Button>
     </form>
