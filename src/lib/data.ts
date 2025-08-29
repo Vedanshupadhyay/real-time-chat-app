@@ -28,6 +28,7 @@ export const users: User[] = [
   { id: '4', name: 'David', avatar: 'https://picsum.photos/id/240/40/40', online: true },
   { id: '5', name: 'Eve', avatar: 'https://picsum.photos/id/241/40/40', online: false },
   { id: '6', name: 'Frank', avatar: 'https://picsum.photos/id/242/40/40', online: true },
+  { id: 'ai', name: 'Chatty AI', avatar: 'https://picsum.photos/id/42/40/40', online: true },
 ];
 
 export const currentUser = users[0];

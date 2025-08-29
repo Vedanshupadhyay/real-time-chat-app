@@ -13,10 +13,13 @@ import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Flame } from "lucide-react";
 
-import type { Channel, Message } from "@/lib/data";
-import { channels as initialChannels, currentUser } from "@/lib/data";
+import type { Channel, Message, User } from "@/lib/data";
+import { channels as initialChannels, currentUser, users } from "@/lib/data";
 import ChannelList from "@/components/channel-list";
 import ChatArea from "@/components/chat-area";
+import { generateReply } from "@/ai/flows/generate-reply";
+
+const aiUser = users.find(u => u.id === 'ai');
 
 export default function ChatPage() {
   const [channels, setChannels] = React.useState<Channel[]>(initialChannels);
@@ -28,7 +31,12 @@ export default function ChatPage() {
     setSelectedChannel(channel);
   };
 
-  const handleSendMessage = (channelId: string, content: string) => {
+  const handleSendMessage = async (channelId: string, content: string) => {
+    if (!aiUser) {
+      console.error("AI user not found.");
+      return;
+    }
+
     const newMessage: Message = {
       id: `msg-${Date.now()}`,
       author: currentUser,
@@ -36,26 +44,54 @@ export default function ChatPage() {
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
 
-    setChannels(prevChannels => {
-      const newChannels = prevChannels.map(channel => {
-        if (channel.id === channelId) {
-          return {
-            ...channel,
-            messages: [...channel.messages, newMessage],
-          };
-        }
-        return channel;
-      });
-      
-      const updatedSelectedChannel = newChannels.find(c => c.id === channelId);
-      if(updatedSelectedChannel) {
-        setSelectedChannel(updatedSelectedChannel);
+    let updatedChannels = channels.map(channel => {
+      if (channel.id === channelId) {
+        return {
+          ...channel,
+          messages: [...channel.messages, newMessage],
+        };
       }
-      
-      return newChannels;
+      return channel;
     });
-  };
+    setChannels(updatedChannels);
 
+    const currentChannel = updatedChannels.find(c => c.id === channelId);
+    if (currentChannel) {
+        setSelectedChannel(currentChannel);
+
+        if (currentChannel.type === 'public') {
+            const aiReply = await generateReply({
+                channelName: currentChannel.name,
+                messages: currentChannel.messages.map(({ author, content }) => ({ author: {id: author.id, name: author.name}, content })),
+            });
+            
+            if (aiReply.reply) {
+                const aiMessage: Message = {
+                    id: `msg-ai-${Date.now()}`,
+                    author: aiUser,
+                    content: aiReply.reply,
+                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                };
+                
+                updatedChannels = updatedChannels.map(channel => {
+                    if (channel.id === channelId) {
+                      return {
+                        ...channel,
+                        messages: [...channel.messages, aiMessage],
+                      };
+                    }
+                    return channel;
+                });
+                
+                setChannels(updatedChannels);
+                const updatedSelectedChannel = updatedChannels.find(c => c.id === channelId);
+                if (updatedSelectedChannel) {
+                    setSelectedChannel(updatedSelectedChannel);
+                }
+            }
+        }
+    }
+  };
 
   return (
     <div className="h-screen w-full flex text-foreground bg-background">
