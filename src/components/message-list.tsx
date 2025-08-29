@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { Message, User } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "./ui/scroll-area";
+import { Check, CheckCheck } from "lucide-react";
 
 interface MessageListProps {
   messages: Message[];
@@ -57,6 +58,17 @@ export default function MessageList({ messages, currentUser }: MessageListProps)
                     isCurrentUser ? "text-primary-foreground/70 justify-end" : "text-muted-foreground justify-end"
                 )}>
                   <span>{message.timestamp}</span>
+                   {isCurrentUser && (
+                    <>
+                      {message.status === 'seen' ? (
+                        <CheckCheck className="h-4 w-4 text-blue-400" />
+                      ) : message.status === 'delivered' ? (
+                        <CheckCheck className="h-4 w-4" />
+                      ) : (
+                        <Check className="h-4 w-4" />
+                      )}
+                    </>
+                  )}
                 </div>
               </div>
             </div>

@@ -13,7 +13,7 @@ import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Flame } from "lucide-react";
 
-import type { Channel } from "@/lib/data";
+import type { Channel, Message } from "@/lib/data";
 import { channels as initialChannels, currentUser } from "@/lib/data";
 import ChannelList from "@/components/channel-list";
 import ChatArea from "@/components/chat-area";
@@ -27,6 +27,35 @@ export default function ChatPage() {
   const handleSelectChannel = (channel: Channel) => {
     setSelectedChannel(channel);
   };
+
+  const handleSendMessage = (channelId: string, content: string) => {
+    const newMessage: Message = {
+      id: `msg-${Date.now()}`,
+      author: currentUser,
+      content,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setChannels(prevChannels => {
+      const newChannels = prevChannels.map(channel => {
+        if (channel.id === channelId) {
+          return {
+            ...channel,
+            messages: [...channel.messages, newMessage],
+          };
+        }
+        return channel;
+      });
+      
+      const updatedSelectedChannel = newChannels.find(c => c.id === channelId);
+      if(updatedSelectedChannel) {
+        setSelectedChannel(updatedSelectedChannel);
+      }
+      
+      return newChannels;
+    });
+  };
+
 
   return (
     <div className="h-screen w-full flex text-foreground bg-background">
@@ -65,7 +94,14 @@ export default function ChatPage() {
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
-          {selectedChannel && <ChatArea channel={selectedChannel} currentUser={currentUser} />}
+          {selectedChannel && (
+            <ChatArea 
+              key={selectedChannel.id}
+              channel={selectedChannel} 
+              currentUser={currentUser}
+              onSendMessage={handleSendMessage}
+            />
+          )}
         </SidebarInset>
       </SidebarProvider>
     </div>

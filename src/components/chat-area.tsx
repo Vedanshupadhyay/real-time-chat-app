@@ -6,7 +6,7 @@ import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import type { Channel, User, Message } from "@/lib/data";
+import type { Channel, User } from "@/lib/data";
 import MessageList from "./message-list";
 import MessageInput from "./message-input";
 import UserList from "./user-list";
@@ -15,24 +15,14 @@ import { Separator } from "./ui/separator";
 interface ChatAreaProps {
   channel: Channel;
   currentUser: User;
+  onSendMessage: (channelId: string, content: string) => void;
 }
 
-export default function ChatArea({ channel, currentUser }: ChatAreaProps) {
-  const [messages, setMessages] = React.useState<Message[]>(channel.messages);
+export default function ChatArea({ channel, currentUser, onSendMessage }: ChatAreaProps) {
   const { isMobile } = useSidebar();
 
-  React.useEffect(() => {
-    setMessages(channel.messages);
-  }, [channel]);
-
   const handleSendMessage = (content: string) => {
-    const newMessage: Message = {
-      id: `msg-${Date.now()}`,
-      author: currentUser,
-      content,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    };
-    setMessages(prev => [...prev, newMessage]);
+    onSendMessage(channel.id, content);
   };
   
   return (
@@ -66,7 +56,7 @@ export default function ChatArea({ channel, currentUser }: ChatAreaProps) {
         </div>
       </header>
       <div className="flex-1 flex flex-col min-h-0">
-        <MessageList messages={messages} currentUser={currentUser} />
+        <MessageList messages={channel.messages} currentUser={currentUser} />
         <div className="p-4 border-t bg-background">
           <MessageInput onSendMessage={handleSendMessage} />
         </div>
